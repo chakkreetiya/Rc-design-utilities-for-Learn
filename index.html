@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beam Layout Sandbox (TypeScript)</title>
+  <script type="module" crossorigin src="./assets/index-gk_zjjYG.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Beam Layout Sandbox</h1>
+      <span class="badge">TypeScript + Canvas</span>
+    </div>
+    <div class="top-actions">
+      <select id="presetSelect" title="เลือกโจทย์ทดลอง">
+        <option value="house_sample">โจทย์ที่ 1: แปลนบ้าน (กริด 1-5 / A-F)</option>
+        <option value="blank_grid">โจทย์ที่ 2: กริดเปล่า (4x4)</option>
+      </select>
+      <button id="btnUndo" class="btn secondary">↩ Undo</button>
+      <button id="btnClearBeams" class="btn secondary">ล้างคาน</button>
+      <button id="btnExportPng" class="btn primary">บันทึก PNG</button>
+      <button id="btnExportJson" class="btn secondary">Export JSON</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel left-panel">
+      <section class="tool-group">
+        <h3>1. โหมดเครื่องมือ</h3>
+        <div class="tool-buttons" id="toolButtons">
+          <button class="tool-btn active" data-tool="primary">
+            <span class="swatch primary"></span> วางคานหลัก (Primary)
+          </button>
+          <button class="tool-btn" data-tool="secondary">
+            <span class="swatch secondary"></span> วางคานซอย (Secondary)
+          </button>
+          <button class="tool-btn" data-tool="trimming">
+            <span class="swatch trimming"></span> คานขอบ/รัดช่องเปิด
+          </button>
+          <button class="tool-btn" data-tool="column">
+            <span class="swatch column"></span> เพิ่ม/ลบ หัวเสา
+          </button>
+          <button class="tool-btn" data-tool="erase">
+            <span class="swatch erase"></span> ลบคาน
+          </button>
+        </div>
+      </section>
+
+      <section class="tool-group">
+        <h3>2. ตัวช่วยร่างผังเบื้องต้น</h3>
+        <button id="btnAutoPrimary" class="btn full">⚡ ร่างคานหลักเชื่อมหัวเสา</button>
+        <p class="hint">สร้างแนวคานหลักเชื่อมหัวเสาที่อยู่แนวเดียวกันเพื่อเปรียบเทียบทางเลือก</p>
+      </section>
+
+      <section class="tool-group">
+        <h3>3. ภาพแปลนพื้นหลัง (Overlay)</h3>
+        <input type="file" id="bgImageInput" accept="image/*" />
+        <div class="control-row">
+          <label>ความเข้มภาพ: <span id="opacityVal">45%</span></label>
+          <input type="range" id="bgOpacity" min="0" max="100" value="45" />
+        </div>
+        <div class="control-row">
+          <label>ขยาย/ย่อภาพ: <span id="scaleVal">100%</span></label>
+          <input type="range" id="bgScale" min="30" max="200" value="100" />
+        </div>
+        <div class="control-row grid-2">
+          <button id="btnCenterBg" class="btn secondary small">จัดกึ่งกลาง</button>
+          <button id="btnRemoveBg" class="btn secondary small">ลบภาพ</button>
+        </div>
+        <p class="hint">กดค้าง <b>Spacebar + ลาก</b> หรือใช้ปุ่มลูกศรเพื่อเลื่อนภาพแปลน</p>
+      </section>
+
+      <section class="tool-group">
+        <h3>4. ตั้งค่าเส้นกริด</h3>
+        <div class="control-row grid-2">
+          <button id="btnAddColGrid" class="btn secondary small">+ กริดแนวตั้ง</button>
+          <button id="btnAddRowGrid" class="btn secondary small">+ กริดแนวนอน</button>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="chkShowDim" checked /> แสดงระยะกริด (ม.)
+        </label>
+      </section>
+    </aside>
+
+    <section class="canvas-area">
+      <div class="canvas-toolbar">
+        <span id="statusHint">โหมด: <b>วางคานหลัก</b> — คลิกจุดตัดกริดแรกแล้วลากไปยังจุดปลาย</span>
+        <span id="cursorCoord">พิกัดกริด: -</span>
+      </div>
+      <div class="canvas-wrapper">
+        <canvas id="framingCanvas"></canvas>
+      </div>
+    </section>
+
+    <aside class="panel right-panel">
+      <section class="tool-group">
+        <h3>ผลการตรวจสอบเบื้องต้น</h3>
+        <div id="validationBox" class="validation-list"></div>
+      </section>
+
+      <section class="tool-group table-section">
+        <h3>ตารางสรุปแนวคาน (<span id="beamCount">0</span>)</h3>
+        <div class="table-wrap">
+          <table id="beamTable">
+            <thead>
+              <tr>
+                <th>รหัส</th>
+                <th>ประเภท</th>
+                <th>แนวกริด</th>
+                <th>ระยะ</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+</body>
+</html>
